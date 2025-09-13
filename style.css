@@ -1,0 +1,16 @@
+/* Extra styles for Big-O Calculator */
+
+.CodeMirror {
+  height: 300px;
+  font-size: 15px;
+  border-radius: 0.75rem; /* matches Tailwind rounded-xl */
+}
+
+.CodeMirror-scroll {
+  background-color: #1e1e1e;
+  color: #f8f8f2;
+}
+
+.cm-s-dracula .CodeMirror-cursor {
+  border-left: 2px solid #00ffcc;
+}

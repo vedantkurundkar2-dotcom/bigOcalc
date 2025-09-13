@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Big-O Calculator</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CodeMirror -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/dracula.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+  <!-- Header -->
+  <header class="text-center py-6 text-3xl font-bold text-cyan-400">
+    Big-O Complexity Calculator
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4">
+    <!-- Dropdown -->
+    <div class="mb-4">
+      <label for="language" class="mr-2 font-medium">Select Language:</label>
+      <select id="language" class="bg-gray-800 text-cyan-300 px-3 py-2 rounded-md">
+        <option value="text/x-c++src">C++</option>
+        <option value="text/x-java">Java</option>
+        <option value="python">Python</option>
+        <option value="javascript">JavaScript</option>
+      </select>
+    </div>
+
+    <!-- Code editor -->
+    <div class="border border-gray-700 rounded-xl overflow-hidden shadow-lg">
+      <textarea id="code" placeholder="Write or paste your code here..."></textarea>
+    </div>
+
+    <!-- Button -->
+    <button id="calcBtn"
+      class="w-full bg-cyan-400 text-gray-900 font-bold py-4 mt-4 rounded-lg text-lg hover:bg-cyan-300 transition">
+      Calculate Complexity
+    </button>
+
+    <!-- Output -->
+    <div id="output" class="mt-6 p-6 bg-gray-800 rounded-xl shadow-lg">
+      <h3 class="text-xl font-semibold text-cyan-400 mb-2">Results:</h3>
+      <p><span class="font-bold text-cyan-300">Time Complexity:</span> -</p>
+      <p><span class="font-bold text-cyan-300">Space Complexity:</span> -</p>
+    </div>
+
+    <!-- Definitions -->
+    <div class="mt-8 p-6 bg-gray-800 rounded-xl text-gray-300 leading-relaxed">
+      <h3 class="text-lg font-bold text-cyan-400 mb-2">Definitions:</h3>
+      <p><span class="text-cyan-300 font-semibold">Time Complexity:</span>
+        Measures how the runtime of an algorithm increases with input size <em>(n)</em>.  
+        Common notations: O(1), O(log n), O(n), O(n log n), O(n²), etc.</p>
+      <p class="mt-2"><span class="text-cyan-300 font-semibold">Space Complexity:</span>
+        Measures the amount of memory an algorithm uses as input size grows, including variables, data structures, recursion stack, etc.</p>
+    </div>
+  </main>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
